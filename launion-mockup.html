@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Unión Night Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:wght@300;400;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --deep: #0A0805;
+    --warm-dark: #120F0A;
+    --mid: #1E1810;
+    --cream: #F0E6D0;
+    --red: #8B1A1A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.15s ease, width 0.2s, height 0.2s;
+    transform: translate(-50%, -50%);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(10,8,5,0.95), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    border: 1px solid var(--gold);
+    padding: 10px 28px;
+    color: var(--gold) !important;
+    opacity: 1 !important;
+    letter-spacing: 0.25em;
+    transition: background 0.3s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold); color: var(--deep) !important; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(139,26,26,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(201,168,76,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      var(--deep);
+  }
+
+  /* Animated particles */
+  .particles {
+    position: absolute; inset: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 1px; height: 1px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(60px); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    font-weight: 900;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold);
+  }
+
+  .hero-title .filled {
+    color: var(--cream);
+    -webkit-text-stroke: 0;
+  }
+
+  .hero-subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1rem, 3vw, 2rem);
+    letter-spacing: 0.6em;
+    color: var(--gold);
+    margin-top: 16px;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 16px 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1px solid rgba(240,230,208,0.3);
+    color: var(--cream);
+    padding: 16px 48px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.5s forwards;
+  }
+
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50% { transform: scaleY(0.5); opacity: 1; }
+  }
+
+  .scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* DIVIDER */
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto;
+    max-width: 200px;
+  }
+
+  .gold-divider::before, .gold-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .gold-diamond {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  .about h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .about p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    opacity: 0.75;
+    margin-bottom: 20px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-frame-inner {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(ellipse at 40% 40%, rgba(139,26,26,0.3), transparent 60%),
+      radial-gradient(ellipse at 70% 70%, rgba(201,168,76,0.1), transparent 50%);
+  }
+
+  .frame-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.3);
+    text-align: center;
+    line-height: 1;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 100px; height: 100px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--deep);
+    line-height: 1;
+  }
+
+  .badge-text {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--deep);
+    text-align: center;
+  }
+
+  /* EVENTS */
+  .events {
+    padding: 100px 60px;
+    background: var(--warm-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .events::before {
+    content: 'EVENTS';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18vw;
+    color: rgba(201,168,76,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.1em;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    margin-bottom: 24px;
+  }
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .event-card {
+    background: var(--mid);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    cursor: none;
+  }
+
+  .event-card:hover { transform: translateY(-4px); }
+  .event-card:hover .event-arrow { transform: translateX(6px); }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .event-card:hover::before { transform: scaleX(1); }
+
+  .event-date {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .event-month {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .event-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .event-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .event-desc {
+    font-size: 0.9rem;
+    opacity: 0.55;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .event-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(240,230,208,0.08);
+  }
+
+  .event-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .event-arrow {
+    transition: transform 0.3s;
+    opacity: 0.6;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 4px;
+    margin-top: 60px;
+  }
+
+  .gallery-item {
+    background: var(--mid);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-item:first-child { grid-row: 1 / 3; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center,
+      rgba(139,26,26,0.25),
+      rgba(10,8,5,0.6));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-icon {
+    font-size: 2rem;
+    color: var(--gold);
+  }
+
+  .gallery-placeholder {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(201,168,76,0.08);
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* RESERVE */
+  .reserve {
+    padding: 120px 60px;
+    background: var(--warm-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reserve-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .reserve h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    margin: 24px 0;
+    line-height: 1.05;
+  }
+
+  .reserve h2 em { font-style: italic; color: var(--gold); }
+
+  .reserve p {
+    font-size: 1.05rem;
+    opacity: 0.65;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+
+  .reserve-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  input, select, textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    color: var(--cream);
+    padding: 14px 18px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+
+  select option { background: var(--deep); }
+
+  textarea { min-height: 80px; resize: none; }
+
+  .reserve-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20vw;
+    color: rgba(201,168,76,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+  }
+
+  /* REVIEWS */
+  .reviews {
+    padding: 100px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .review-card {
+    background: var(--warm-dark);
+    padding: 36px;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+  }
+
+  .review-stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .review-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    opacity: 0.75;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .review-author {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .quote-mark {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: rgba(201,168,76,0.1);
+    line-height: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 70px 60px 40px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-tagline {
+    font-size: 0.9rem;
+    opacity: 0.5;
+    line-height: 1.7;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  .footer-col ul { list-style: none; }
+
+  .footer-col ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col ul li a {
+    text-decoration: none;
+    color: var(--cream);
+    opacity: 0.45;
+    font-size: 0.9rem;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .footer-col ul li a:hover { opacity: 1; color: var(--gold); }
+
+  .footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid rgba(240,230,208,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    opacity: 0.3;
+    letter-spacing: 0.1em;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .social-links a {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0;
+    transition: background 0.3s;
+  }
+
+  .social-links a:hover { background: var(--gold); color: var(--deep); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* OPEN indicator */
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 40px;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s 1.1s forwards;
+  }
+
+  .open-dot {
+    width: 7px; height: 7px;
+    background: #4CAF50;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(76,175,80,0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">La Unión</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reserve" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Santo Domingo · Est. Since Always</div>
+    <h1 class="hero-title">
+      <span class="filled">La</span>
+      <span>Unión</span>
+    </h1>
+    <div class="hero-subtitle">Night Club</div>
+    <div class="open-badge">
+      <span class="open-dot"></span>
+      Open 24 Hours
+    </div>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn-primary">Reserve Tonight</a>
+      <a href="#events" class="btn-secondary">See Events</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="about-label reveal">Our Story</div>
+    <h2 class="reveal">Where the <em>Night</em> Comes Alive</h2>
+    <p class="reveal">La Unión is more than a nightclub — it's a sanctuary for those who live for the music, the movement, and the moments that define a life well lived.</p>
+    <p class="reveal">Located in the heart of Santo Domingo, we've built a space where every night is an experience worth remembering. From intimate gatherings to full-scale celebrations.</p>
+    <div class="about-stats reveal">
+      <div>
+        <span class="stat-num">4.7</span>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <span class="stat-num">24h</span>
+        <div class="stat-label">Open Always</div>
+      </div>
+      <div>
+        <span class="stat-num">∞</span>
+        <div class="stat-label">Memories Made</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-visual reveal">
+    <div class="about-frame">
+      <div class="about-frame-inner">
+        <div class="frame-logo">LU</div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <span class="badge-num">RD</span>
+      <span class="badge-text">Santo Domingo</span>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+  <div class="section-header reveal">
+    <div class="section-label">Upcoming</div>
+    <h2 class="section-title">This Week at La Unión</h2>
+    <div class="gold-divider"><div class="gold-diamond"></div></div>
+  </div>
+
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-date">14</div>
+      <span class="event-month">March 2026</span>
+      <div class="event-tag">Live DJ</div>
+      <div class="event-name">Noche de Bachata</div>
+      <div class="event-desc">A night dedicated to the soul of Dominican music. Our resident DJ takes you on a journey through classic and modern bachata.</div>
+      <div class="event-footer">
+        <span class="event-price">RD$1,500</span>
+        <span class="event-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-date">15</div>
+      <span class="event-month">March 2026</span>
+      <div class="event-tag">Special Event</div>
+      <div class="event-name">Viernes de Fuego</div>
+      <div class="event-desc">The weekend starts here. Merengue, salsa, and reggaeton — every Friday we light the night on fire. VIP tables available.</div>
+      <div class="event-footer">
+        <span class="event-price">RD$2,000</span>
+        <span class="event-arrow">→</span>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-date">16</div>
+      <span class="event-month">March 2026</span>
+      <div class="event-tag">VIP Night</div>
+      <div class="event-name">Sábado Sin Límites</div>
+      <div class="event-desc">Saturday is for those who want it all. Premium bottle service, live performances, and a crowd that knows how to move.</div>
+      <div class="event-footer">
+        <span class="event-price">RD$2,500</span>
+        <span class="event-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-header reveal">
+    <div class="section-label">Atmosphere</div>
+    <h2 class="section-title">Inside La Unión</h2>
+    <div class="gold-divider"><div class="gold-diamond"></div></div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-placeholder">MAIN FLOOR</div>
+      <div class="gallery-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">VIP</div>
+      <div class="gallery-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">BAR</div>
+      <div class="gallery-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">STAGE</div>
+      <div class="gallery-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-placeholder">LOUNGE</div>
+      <div class="gallery-overlay"><span class="gallery-icon">✦</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="section-header reveal">
+    <div class="section-label">4.7 Stars on Google</div>
+    <h2 class="section-title">What People Say</h2>
+    <div class="gold-divider"><div class="gold-diamond"></div></div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Buen servicio — an amazing night, the atmosphere was electric and the music was perfect."</div>
+      <div class="review-author">Juan F. Salvador</div>
+      <div class="quote-mark">"</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Service was outstanding, food and drinks were excellent. Highly recommend for a special night out in Santo Domingo."</div>
+      <div class="review-author">Eladio A. Zapata</div>
+      <div class="quote-mark">"</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"La Unión knows how to throw a party. The energy here is unmatched — we came back three nights in a row."</div>
+      <div class="review-author">Aislyn Puello</div>
+      <div class="quote-mark">"</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve">
+  <div class="reserve-bg-text">RESERVA</div>
+  <div class="reserve-inner">
+    <div class="section-label reveal">Book Your Night</div>
+    <h2 class="reveal">Reserve Your <em>Table</em></h2>
+    <p class="reveal">Skip the line. Secure your VIP experience. We'll take care of the rest.</p>
+
+    <div class="reserve-form reveal">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+1 809 000 0000">
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Party Size</label>
+        <select>
+          <option>2 guests</option>
+          <option>3–5 guests</option>
+          <option>6–10 guests</option>
+          <option>10+ guests</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Special Requests</label>
+        <textarea placeholder="Bottle service, birthday setup, etc."></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" style="width:100%; margin-top:4px; font-size:0.9rem;">Confirm Reservation</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">La Unión</div>
+      <div class="footer-tagline">Santo Domingo's premier nightlife destination. Open 24 hours, every night of the week.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hours</h4>
+      <ul>
+        <li><a href="#">Open 24 Hours</a></li>
+        <li><a href="#">Every Day</a></li>
+        <li><a href="#">Including Holidays</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find Us</h4>
+      <ul>
+        <li><a href="#">G4RF+QM2</a></li>
+        <li><a href="#">Santo Domingo</a></li>
+        <li><a href="#">Dominican Republic</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 La Unión Night Club. All rights reserved.</div>
+    <div class="social-links">
+      <a href="#">IG</a>
+      <a href="#">FB</a>
+      <a href="#">WA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (Math.random() * 2 + 1) + 'px';
+    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(p);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
